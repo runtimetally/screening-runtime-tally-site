@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screening Runtime Tally — Chrome Extension for Film Festival Programmers</title>
+  <meta name="description" content="Total visible film runtimes, compare them to a target screening block, and copy clean summaries with Screening Runtime Tally.">
+  <meta name="theme-color" content="#06111f">
+  <link rel="canonical" href="https://runtimetally.com/">
+  <link rel="stylesheet" href="styles.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://runtimetally.com/">
+  <meta property="og:title" content="Screening Runtime Tally — Chrome Extension for Film Festival Programmers">
+  <meta property="og:description" content="Total visible film runtimes, compare them to a target screening block, and copy clean summaries with Screening Runtime Tally.">
+  <meta property="og:image" content="https://runtimetally.com/assets/promo-440x280.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Screening Runtime Tally — Chrome Extension for Film Festival Programmers">
+  <meta name="twitter:description" content="Total visible film runtimes, compare them to a target screening block, and copy clean summaries with Screening Runtime Tally.">
+  <meta name="twitter:image" content="https://runtimetally.com/assets/promo-440x280.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Screening Runtime Tally",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome",
+    "url": "https://runtimetally.com",
+    "downloadUrl": "#coming-soon",
+    "description": "A Chrome extension that totals visible film runtimes, compares them to target screening-block lengths, and copies clean summaries for festival programming workflows.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <span class="anchor-target" id="coming-soon" aria-hidden="true"></span>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Screening Runtime Tally home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>Screening Runtime Tally</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="nav-cta-mobile" href="#coming-soon">Add to Chrome</a>
+      </nav>
+      <a class="button button-small button-primary header-cta" href="#coming-soon">Add to Chrome</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Chrome extension for festival programming</p>
+          <h1>Build festival screening blocks faster.</h1>
+          <p class="hero-subhead">Screening Runtime Tally totals visible film runtimes on the page, compares them to your target block length, and gives you a clean summary in one click.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#coming-soon">Add to Chrome</a>
+            <a class="button button-secondary" href="privacy.html">View Privacy Policy</a>
+          </div>
+          <p class="cta-note">Chrome Web Store listing coming soon.</p>
+          <p class="trust-note">Runs locally in your browser. No account required for the free version.</p>
+        </div>
+
+        <div class="hero-visual" aria-label="Generic browser and extension summary mockup">
+          <div class="browser-mockup">
+            <div class="browser-top">
+              <span></span>
+              <span></span>
+              <span></span>
+              <div class="browser-address">programming-notes.example</div>
+            </div>
+            <div class="browser-body">
+              <div class="runtime-page">
+                <div class="page-row">
+                  <span class="page-line wide"></span>
+                  <span class="runtime-chip">12 min</span>
+                </div>
+                <div class="page-row">
+                  <span class="page-line"></span>
+                  <span class="runtime-chip">18 min</span>
+                </div>
+                <div class="page-row">
+                  <span class="page-line short"></span>
+                  <span class="runtime-chip">7:45</span>
+                </div>
+                <div class="page-row">
+                  <span class="page-line wide"></span>
+                  <span class="runtime-chip">22 min</span>
+                </div>
+                <div class="page-row">
+                  <span class="page-line"></span>
+                  <span class="runtime-chip">1h 03m</span>
+                </div>
+              </div>
+              <aside class="extension-card">
+                <div class="extension-header">
+                  <span class="mini-mark"></span>
+                  <strong>Runtime Tally</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Total Runtime</span>
+                  <strong>78:45</strong>
+                </div>
+                <label class="summary-row target-row" for="targetBlock">
+                  <span>Target Block</span>
+                  <select id="targetBlock" name="targetBlock" aria-label="Target block length">
+                    <option value="60">60 min</option>
+                    <option value="75">75 min</option>
+                    <option value="90" selected>90 min</option>
+                    <option value="120">120 min</option>
+                  </select>
+                </label>
+                <div class="status-pill">
+                  <span>Status</span>
+                  <strong id="minutesLeft">11:15 left</strong>
+                </div>
+                <div class="copy-button" aria-hidden="true">Copy Summary</div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section video-section" aria-labelledby="demo-video-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="demo-video-title">See Screening Runtime Tally in action</h2>
+        </div>
+        <div class="video-frame">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/RO8xlFBy5ls?si=Sin5-OkYGLa9lr8X" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p class="video-caption">A quick look at how Runtime Tally helps plan screening blocks faster.</p>
+      </div>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">The planning pinch point</p>
+          <h2>Stop building runtime math by hand.</h2>
+          <p>Festival programmers and screeners often review dozens of shorts, submissions, and schedule ideas. Manually copying runtimes into spreadsheets slows down creative programming and increases the chance of simple math mistakes.</p>
+        </div>
+        <div class="card-grid three">
+          <article class="card">
+            <h3>Manual spreadsheet math</h3>
+            <p>Copying each runtime into a separate sheet burns time before the programming conversation even starts.</p>
+          </article>
+          <article class="card">
+            <h3>Hard to test block ideas quickly</h3>
+            <p>Small changes become tedious when every alternate shorts block requires another round of arithmetic.</p>
+          </article>
+          <article class="card">
+            <h3>Easy to miss duplicates or timing gaps</h3>
+            <p>A quick scan can leave hidden mistakes that only surface when the schedule is nearly locked.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Features</p>
+          <h2>Made for festival programming workflows.</h2>
+        </div>
+        <div class="card-grid features-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">01</span>
+            <h3>Detects common runtime formats</h3>
+            <p>Finds visible values such as 12 min, 7:45, 0:22:10, and 1h 03m.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">02</span>
+            <h3>Totals runtimes instantly</h3>
+            <p>Turns scattered runtime text into one clear block total.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">03</span>
+            <h3>Compares against target block length</h3>
+            <p>See how much time is left or how far a block runs over.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">04</span>
+            <h3>Supports common planning targets</h3>
+            <p>Use 60, 75, 90, and 120 minute screening-block lengths.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">05</span>
+            <h3>Copies clean summaries</h3>
+            <p>Move a polished runtime summary into notes, email, or a planning sheet.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">06</span>
+            <h3>Works locally in the browser</h3>
+            <p>Designed for quick checks without accounts, servers, or API keys in the free version.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps from scattered runtimes to a cleaner block.</h2>
+        </div>
+        <div class="steps">
+          <article class="step-card">
+            <span>1</span>
+            <h3>Open a page with film runtimes</h3>
+            <p>Use the extension while reviewing visible text in your browser.</p>
+          </article>
+          <article class="step-card">
+            <span>2</span>
+            <h3>Analyze the visible runtimes</h3>
+            <p>The tally looks for common film runtime patterns and totals the matches.</p>
+          </article>
+          <article class="step-card">
+            <span>3</span>
+            <h3>Copy your block summary</h3>
+            <p>Bring the result into your notes, planning spreadsheet, or team update.</p>
+          </article>
+        </div>
+        <p class="local-note">The extension scans visible text only. It does not scrape accounts, send page content to a server, or require an API key.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="use-cases">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Use cases</p>
+          <h2>Useful anywhere runtimes pile up.</h2>
+        </div>
+        <div class="use-case-grid">
+          <article>Shorts block planning</article>
+          <article>Festival screening committees</article>
+          <article>Indie film showcases</article>
+          <article>Campus film series</article>
+          <article>Nonprofit cinema events</article>
+          <article>Programming spreadsheets and notes</article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Pricing</p>
+          <h2>Start free. Upgrade when your workflow grows.</h2>
+        </div>
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div class="pricing-top">
+              <h3>Free</h3>
+              <p>Quick runtime math for active programming sessions.</p>
+            </div>
+            <ul class="check-list">
+              <li>Runtime detection</li>
+              <li>Total runtime</li>
+              <li>Target block comparison</li>
+              <li>Copy summary</li>
+              <li>Local browser storage</li>
+            </ul>
+            <a class="button button-primary" href="#coming-soon">Add to Chrome</a>
+          </article>
+          <article class="pricing-card pricing-card-featured">
+            <div class="pricing-top">
+              <span class="coming-soon">Coming soon</span>
+              <h3>Pro</h3>
+              <p>Planned features for larger committees and repeat workflows.</p>
+            </div>
+            <ul class="check-list">
+              <li>Manual include/exclude</li>
+              <li>Saved screening blocks</li>
+              <li>CSV export</li>
+              <li>Block presets</li>
+              <li>Notes per block</li>
+            </ul>
+            <a class="button button-secondary" href="#notify">Get launch updates</a>
+          </article>
+        </div>
+        <p class="pricing-note">Pro features are planned based on programmer feedback.</p>
+      </div>
+    </section>
+
+    <section class="section section-email" id="notify">
+      <div class="container email-panel">
+        <div>
+          <p class="eyebrow">Launch updates</p>
+          <h2>Get notified when Pro planning tools are ready.</h2>
+        </div>
+        <form class="email-form" id="emailForm">
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="button button-primary" type="submit">Notify me</button>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions programmers usually ask first.</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Is Screening Runtime Tally affiliated with FilmFreeway?</summary>
+            <p>No. Screening Runtime Tally is an independent workflow tool and is not affiliated with FilmFreeway or any film-submission platform.</p>
+          </details>
+          <details>
+            <summary>Does the extension send page text to a server?</summary>
+            <p>No. The free version runs locally in your browser and stores only basic settings such as your target block length.</p>
+          </details>
+          <details>
+            <summary>Who is this for?</summary>
+            <p>Film-festival programmers, screeners, indie curators, campus film series teams, and anyone building screening blocks from visible film runtimes.</p>
+          </details>
+          <details>
+            <summary>Can it make mistakes?</summary>
+            <p>Yes. It detects common runtime patterns from visible text, so users should review the results before final scheduling decisions.</p>
+          </details>
+          <details>
+            <summary>Does it replace a festival management platform?</summary>
+            <p>No. It is a lightweight planning helper for runtime math and quick block estimation.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container final-cta-inner">
+        <h2>Spend less time adding runtimes. Spend more time programming films.</h2>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#coming-soon">Add to Chrome</a>
+          <a class="button button-secondary" href="privacy.html">Read Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Screening Runtime Tally</strong> &copy; <span data-current-year></span></p>
+      <nav aria-label="Footer navigation">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:jonathan@runtimetally.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
