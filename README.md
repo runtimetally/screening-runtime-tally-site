@@ -1,81 +1,140 @@
-# Screening Runtime Tally Static Site
+# Corrio Website and Account Portal Prototype
 
-This is a plain HTML, CSS, and vanilla JavaScript marketing site for Screening Runtime Tally, a Chrome extension for film-festival programmers, screeners, indie film curators, and festival operations teams.
+Corrio is a correctional communications platform concept that helps outside contacts support a loved one through voice/text-style messaging, refillable balances, main contact routing, account-based support, and safety controls.
 
-## Files
+This repo contains a polished Next.js prototype for executive review. It uses mock data only and does not connect to telephony, DOC/PAN systems, payment processors, SMS, email, Auth0, Stripe, or production provider APIs.
 
-- `index.html` is the main launch page.
-- `privacy.html` is the plain-English privacy policy.
-- `terms.html` is the terms of use page.
-- `styles.css` contains all layout and visual styles.
-- `script.js` contains navigation, footer year, form placeholder behavior, smooth scrolling, and the hero demo.
+## Tech Stack
 
-## Edit the Chrome Web Store Link
+- Next.js App Router
+- TypeScript
+- React
+- CSS design system in `app/globals.css`
+- Vitest for business-rule tests
+- Mock service layer in `lib/services`
 
-Search for:
+## Run Locally
 
-```text
-#coming-soon
+```bash
+pnpm install
+pnpm dev
 ```
 
-Replace it with the final Chrome Web Store URL when the extension listing is live.
+Open `http://localhost:3000`.
 
-## Edit the Contact Email
+In this workspace, a standalone pnpm executable was used because npm was not available on PATH.
 
-Search for:
+## Useful Scripts
 
-```text
-jonathan@runtimetally.com
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
 ```
 
-Replace it with the product support or founder email address. Update it in `index.html`, `privacy.html`, and `terms.html`.
+## Demo Routes
 
-## Promotional Images and Screenshots
+Public:
 
-Recommended asset paths:
+- `/`
+- `/how-it-works`
+- `/pricing`
+- `/availability`
+- `/print-resources`
+- `/stories`
+- `/faq`
+- `/support`
+- `/signin`
+- `/signup`
 
-```text
-assets/promo-440x280.png
-assets/screenshot-extension.png
-assets/icon-128.png
-```
+Portal:
 
-The Open Graph and Twitter image tags currently point to:
+- `/portal`
+- `/portal/billing`
+- `/portal/main-contact`
+- `/portal/messages`
+- `/portal/send-message`
+- `/portal/contacts`
+- `/portal/story-submission`
+- `/portal/settings`
 
-```text
-https://runtimetally.com/assets/promo-440x280.png
-```
+Insider simulation:
 
-After deployment, place the promotional image at the matching path.
+- `/insider-demo`
+- `/insider-demo/messages`
+- `/insider-demo/contacts`
+- `/insider-demo/account-summary`
 
-## Deploy to GitHub Pages
+Admin/support:
 
-1. Create a new GitHub repository.
-2. Add these files to the repository root.
-3. In GitHub, open **Settings > Pages**.
-4. Choose the main branch and root folder.
-5. Save, then use the generated GitHub Pages URL.
+- `/admin`
+- `/admin/accounts`
+- `/admin/contact-safety`
+- `/admin/story-moderation`
+- `/admin/billing`
+- `/admin/audit-log`
 
-## Deploy to Netlify
+## Demo Credentials and Role Switching
 
-1. Create a new Netlify site.
-2. Connect the repository or drag the site folder into Netlify.
-3. Use no build command.
-4. Use the repository root or uploaded folder as the publish directory.
+No real credentials are required. Use the demo role switcher in the portal, insider simulation, or admin sidebar to switch between:
 
-## Deploy to Cloudflare Pages
+- Public visitor
+- Registered outsider
+- Payer / main contact
+- Additional contact
+- Insider view simulation
+- Support/admin
 
-1. Create a new Cloudflare Pages project.
-2. Connect the repository.
-3. Set the build command to empty.
-4. Set the output directory to `/` or leave it as the project root.
+The role switcher is demo-only. Production auth should use verified sessions, secure cookies, MFA where appropriate, and role-based access controls.
 
-## SEO Placeholders
+## Feature List
 
-Search for:
+- Public marketing website with product explanation, pricing concepts, availability checker, print resources, stories, FAQ, support, signup, and sign-in.
+- Account portal with dashboard, balance, refill, autopay, failed payment state, low-balance alert threshold, main contact, messages, transcript preferences, send-message throttling, contacts, blocking, story submission, and settings.
+- Insider experience simulation with phone menu preview, explicit `#` end-message command, contact controls, and PAN/address book alignment concepts.
+- Support/admin demo with account lookup, contact safety, story moderation, billing support, and audit log.
+- SEO metadata, sitemap, robots rules, and FAQ structured data placeholder.
+- Safety and privacy copy for social sharing, story consent, neutral block language, and user-visible message archive.
 
-```text
-https://runtimetally.com
-```
+## Mock Integration Notes
 
-Replace it with the final production website URL in `index.html`, including the canonical link, Open Graph tags, Twitter tags, and JSON-LD structured data.
+Service placeholders live in `lib/services`:
+
+- `auth-service.ts`
+- `billing-service.ts`
+- `messaging-service.ts`
+- `notification-service.ts`
+- `transcription-service.ts`
+- `contact-policy-service.ts`
+- `story-moderation-service.ts`
+- `audit-log-service.ts`
+
+The UI calls these services instead of placing the main business rules directly in components.
+
+## Future Production Integration Plan
+
+1. Replace demo role switching with production authentication and authorization.
+2. Connect billing profiles, saved payment methods, invoices, receipts, and webhooks to a payment provider.
+3. Connect Corrio number assignment, voice events, IVR menus, audio storage, and message delivery to approved telephony/provider systems.
+4. Integrate contact policy validation with facility/provider rules and approved-number/PAN data where permitted.
+5. Add notification delivery through approved SMS, email, and push channels.
+6. Add transcription processing, confidence scoring, redaction, and review workflows.
+7. Persist stories through moderation queues with consent records and publication controls.
+8. Move audit events to append-only storage with retention policies reviewed by legal and compliance teams.
+
+## Known Limitations
+
+- Mock data only.
+- No production auth, billing, telephony, SMS, email, or DOC/PAN integration.
+- Print resources use browser printing and PDF placeholders.
+- Story moderation is local demo state only.
+- Message archive removes conversations from a demo user's view but does not persist across refresh.
+
+## Safety and Privacy Assumptions
+
+- Public pages do not expose sensitive account data.
+- Social sharing is opt-in and privacy-safe.
+- Story submissions require consent and never publish automatically.
+- Blocking uses neutral language and avoids disclosing who initiated a block.
+- Deleting messages means removing from user view, not promising permanent destruction of records required by policy, law, provider rules, or account-support needs.

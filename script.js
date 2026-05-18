@@ -26,7 +26,7 @@
     link.addEventListener("click", function (event) {
       var targetId = link.getAttribute("href");
 
-      if (!targetId || targetId === "#" || targetId === "#coming-soon") {
+      if (!targetId || targetId === "#") {
         return;
       }
 

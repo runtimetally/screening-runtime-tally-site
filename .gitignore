@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+.next-dev.log
+.pnpm-debug.log
+.env
+.env.local
+.env.production
+.tools
+pnpm.cjs
